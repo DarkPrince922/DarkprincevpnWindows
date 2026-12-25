@@ -13,6 +13,8 @@ namespace DarkPrinceVpn.Data;
 /// </summary>
 public sealed class AppStore
 {
+    private const string DefaultBaseUrl = "https://cabinet.dprince.online";
+
     public static AppStore Shared { get; } = new();
 
     private readonly string _settingsPath;
@@ -25,11 +27,13 @@ public sealed class AppStore
         _settingsPath = Path.Combine(AppPaths.DataDirectory, "settings.json");
         _tokensPath = Path.Combine(AppPaths.DataDirectory, "session.bin");
         _settings = Load();
+        if (string.Equals(_settings.BaseUrl?.TrimEnd('/'), "https://cabinet.darkprincepanel.ru", StringComparison.OrdinalIgnoreCase))
+            _settings.BaseUrl = DefaultBaseUrl;
     }
 
     private sealed class Settings
     {
-        public string BaseUrl { get; set; } = "https://cabinet.darkprincepanel.ru";
+        public string BaseUrl { get; set; } = DefaultBaseUrl;
         public string Hwid { get; set; } = "";
         public long? SelectedSubscriptionId { get; set; }
         public string? UserJson { get; set; }
